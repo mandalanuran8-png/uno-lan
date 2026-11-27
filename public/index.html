@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101820"><title>UNO LAN</title><link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="logout.css?v=3">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <section id="join-view" class="view card-panel">
+      <div class="brand"><span>UNO</span><small>LAN edition</small></div>
+      <h1>Play together, locally.</h1><p>Connect everyone to this Wi-Fi network, then choose a name.</p>
+      <form id="join-form"><label>Your name<input id="name" maxlength="18" autocomplete="nickname" required placeholder="Player name"></label><button class="primary" type="submit">Join table</button></form>
+      <p id="connection" class="status">Connecting…</p>
+    </section>
+
+    <section id="lobby-view" class="view hidden">
+      <header><div class="brand small"><span>UNO</span><small>LAN</small></div><div class="lobby-actions"><div id="connection-lobby" class="status"></div><button id="logout" class="logout-button" type="button">Log out</button></div></header>
+      <div class="lobby-grid"><div class="card-panel"><h1>Game lobby</h1><p>Waiting for your table to fill up.</p><div id="lobby-players" class="player-list"></div><div id="host-controls" class="hidden"><fieldset class="mode-picker"><legend>Choose game mode</legend><div class="mode-options"><label class="mode-option classic-option"><input name="game-mode" value="classic" type="radio" checked><span class="mode-card"><span class="mode-logo uno-logo">UNO</span><span class="mode-name">Classic</span><span class="mode-summary">The original card game</span></span></label><label class="mode-option flip-option"><input name="game-mode" value="flip" type="radio"><span class="mode-card"><span class="mode-logo flip-logo"><i>UNO</i><b>FLIP!</b></span><span class="mode-name">Flip</span><span class="mode-summary">Light side and Dark side</span></span></label><label class="mode-option mercy-option"><input name="game-mode" value="no-mercy" type="radio"><span class="mode-card"><span class="mode-logo mercy-logo"><i>UNO</i><b>NO<br>MERCY</b></span><span class="mode-name">No Mercy</span><span class="mode-summary">Stack penalties. No mercy.</span></span></label></div></fieldset><p id="mode-help" class="mode-help"></p><label id="stacking-rule" class="toggle"><input id="stacking" type="checkbox"><span></span> Allow +2 stacking</label><button id="start-game" class="primary">Start game</button></div><p id="lobby-note" class="muted"></p></div>
+      <aside id="join-card" class="card-panel join-card"><div id="wifi-join" class="hidden"><h2>1. Join Wi-Fi</h2><img id="wifi-qr" alt="QR code for joining the Wi-Fi network"><p>Scan and tap <b>Join</b> for <span id="wifi-ssid"></span>.</p><hr></div><h2 id="game-qr-title">Join this game</h2><img id="qr" alt="QR code for joining the game"><code id="join-url"></code><p id="game-qr-help">Open this address on a device on the same Wi-Fi.</p></aside></div>
+    </section>
+
+    <section id="game-view" class="view hidden">
+      <header class="game-header"><div class="brand small"><span>UNO</span><small>LAN</small></div><div id="turn-status" class="turn-status"></div><button id="uno-button" class="uno-button" type="button">UNO!</button></header>
+      <div id="opponents" class="opponents"></div>
+      <div class="table">
+        <div class="color-indicator">Color: <b id="current-color">—</b></div>
+        <button id="draw-pile" class="draw-pile" type="button" aria-label="Draw a card"><div class="uno-back">UNO</div><small>Draw</small></button>
+        <div class="discard"><div id="top-card"></div><small>Discard</small></div>
+      </div>
+      <div id="game-message" class="game-message"></div>
+      <section class="hand-wrap"><h2>Your hand <span id="hand-count"></span></h2><div id="hand" class="hand"></div></section>
+      <div id="winner" class="modal hidden"><div class="modal-box"><h1 id="winner-text"></h1><button id="new-game" class="primary">Back to lobby</button></div></div>
+    </section>
+  </main>
+  <div id="color-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="color-title"><div class="modal-box"><h2 id="color-title">Choose a color</h2><div class="color-buttons"><button data-color="red" data-side="light" class="red">Red</button><button data-color="yellow" data-side="light" class="yellow">Yellow</button><button data-color="green" data-side="light" class="green">Green</button><button data-color="blue" data-side="light" class="blue">Blue</button><button data-color="pink" data-side="dark" class="pink hidden">Pink</button><button data-color="teal" data-side="dark" class="teal hidden">Teal</button><button data-color="purple" data-side="dark" class="purple hidden">Purple</button><button data-color="orange" data-side="dark" class="orange hidden">Orange</button></div></div></div>
+  <div id="logout-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="logout-title"><div class="modal-box logout-modal-box"><h2 id="logout-title">Leave this game?</h2><p>Your seat and cards will be released. You can join again with any name.</p><div class="modal-actions"><button id="cancel-logout" class="secondary-button" type="button">Stay in lobby</button><button id="confirm-logout" class="danger-button" type="button">Log out</button></div></div></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="client.js"></script>
+</body>
+</html>
